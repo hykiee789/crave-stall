@@ -16,9 +16,10 @@ let menuItems = [];
 
 // ---- Initialize ----
 async function initMenu() {
-  if (supabase) {
+  const db = getSupabaseClient();
+  if (db) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('menu')
         .select('*')
         .eq('available', true);

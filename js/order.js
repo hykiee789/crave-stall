@@ -221,6 +221,9 @@ async function dispatchOrderEmail(orderData) {
       const templateParams = {
         email: orderData.email,
         to_email: orderData.email,
+        reply_to: orderData.email,
+        recipient: orderData.email,
+        user_email: orderData.email,
         name: orderData.name,
         to_name: orderData.name,
         section: orderData.section || '',
@@ -229,6 +232,8 @@ async function dispatchOrderEmail(orderData) {
         total_amount: `₹${orderData.totalAmount}`,
         order_date: orderData.dateStr
       };
+
+      console.log('📧 Sending EmailJS to:', orderData.email, 'with params:', templateParams);
 
       const res = await emailjs.send(
         CONFIG.EMAILJS_SERVICE_ID,
