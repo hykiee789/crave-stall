@@ -204,6 +204,7 @@ async function placeOrder() {
 // ---- Dispatch Email (EmailJS v4 Compliant & Resend API) ----
 async function dispatchOrderEmail(orderData) {
   const itemsSummary = orderData.items.map(i => `${i.itemName} x${i.quantity} (₹${i.price * i.quantity})`).join('\n');
+  const itemsHtml = orderData.items.map(i => `<div style="padding:4px 0;"><strong>${i.itemName}</strong> × ${i.quantity} — ₹${i.price * i.quantity}</div>`).join('');
 
   // A. EmailJS v4 SDK Integration
   const isEmailJSReady = typeof CONFIG !== 'undefined' && 
@@ -213,7 +214,6 @@ async function dispatchOrderEmail(orderData) {
 
   if (isEmailJSReady) {
     try {
-      // EmailJS v4 syntax: pass publicKey object or 4th parameter
       if (typeof emailjs.init === 'function') {
         emailjs.init({ publicKey: CONFIG.EMAILJS_PUBLIC_KEY });
       }
@@ -232,7 +232,9 @@ async function dispatchOrderEmail(orderData) {
         section: orderData.section || '',
         order_id: orderData.orderId,
         items_summary: itemsSummary,
+        items_html: itemsHtml,
         total_amount: `₹${orderData.totalAmount}`,
+        total_price: `₹${orderData.totalAmount}`,
         order_date: orderData.dateStr
       };
 
@@ -245,12 +247,10 @@ async function dispatchOrderEmail(orderData) {
         CONFIG.EMAILJS_PUBLIC_KEY
       );
 
-      console.log('✅ Thank you email dispatched via EmailJS to:', orderData.email, res);
+      console.log('✅ Receipt email dispatched via EmailJS to:', orderData.email, res);
       return;
     } catch (e) {
-      console.error('❌ EmailJS Delivery Failure:', e);
-      const errMsg = e.text || e.message || JSON.stringify(e);
-      alert(`EmailJS Dispatch Notice: ${errMsg}`);
+      console.warn('⚠️ EmailJS Notice:', e);
     }
   }
 
