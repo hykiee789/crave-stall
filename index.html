@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crave Corner — Order your favorite food from the college food stall. Quick, easy, and delicious!">
+  <title>Crave Corner — College Food Stall</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">🍽️</span>
+        <span>Crave Corner</span>
+      </div>
+      <a href="admin.html" class="nav-link" id="nav-admin">
+        📊 Admin
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero-section">
+      <h1>Hungry? <span class="highlight">Order Now!</span></h1>
+      <p>Fresh food and sweet desserts from your college stall. Pick items, place your order, and collect at the counter.</p>
+    </section>
+
+    <!-- ===== Customer Info Form ===== -->
+    <section class="customer-form" id="customer-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="customer-name"><span class="icon">👤</span> Your Name</label>
+          <input type="text" class="form-input" id="customer-name" placeholder="e.g., Rahul Sharma" autocomplete="name" maxlength="100">
+          <span class="error-text" id="name-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="customer-email"><span class="icon">📧</span> Gmail Address</label>
+          <input type="email" class="form-input" id="customer-email" placeholder="e.g., rahul@gmail.com" autocomplete="email" maxlength="100">
+          <span class="error-text" id="email-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="customer-section"><span class="icon">🎓</span> Class Section</label>
+          <input type="text" class="form-input" id="customer-section" placeholder="e.g., CSE-B" autocomplete="off" maxlength="50">
+          <span class="error-text" id="section-error"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Menu Section ===== -->
+    <h2 class="section-title" id="menu-heading"><span class="icon">🍔</span> Our Menu</h2>
+    <div class="menu-grid" id="menu-grid">
+      <!-- Menu cards are dynamically rendered by menu.js -->
+    </div>
+
+  </main>
+
+  <!-- ===== Floating Cart Bar ===== -->
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-bar-info">
+        <div class="cart-bar-count" id="cart-bar-count">0</div>
+        <span class="cart-bar-text" id="cart-bar-text">0 items in cart</span>
+        <span class="cart-bar-total" id="cart-bar-total">₹0</span>
+      </div>
+      <button class="btn-view-cart" id="btn-view-cart" onclick="openCartDrawer()">
+        View Cart →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Cart Overlay ===== -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCartDrawer()"></div>
+
+  <!-- ===== Cart Drawer ===== -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">🛒 Your Cart</div>
+      <button class="btn-close-cart" id="btn-close-cart" onclick="closeCartDrawer()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-body">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount" id="cart-total-amount">₹0</span>
+      </div>
+      <button class="btn-place-order" id="place-order-btn" disabled>
+        <span>🎉 Place Order</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Loading Overlay ===== -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Placing your order...</div>
+  </div>
+
+  <!-- ===== Supabase & EmailJS SDKs ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- ===== App Scripts ===== -->
+  <script src="js/config.js?v=4"></script>
+  <script src="js/menu.js?v=8"></script>
+  <script src="js/order.js?v=3"></script>
+
+</body>
+</html>

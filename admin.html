@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard — Manage and track all food stall orders in real-time.">
+  <title>Admin Dashboard — Crave Corner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body class="admin-page">
+
+  <!-- Note: Add Supabase Auth password protection later -->
+
+  <!-- ===== Admin Header ===== -->
+  <header class="admin-header" id="admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-title">
+        <span class="icon">📊</span>
+        Admin Dashboard
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="admin-badge" id="live-badge">🔴 Live</span>
+        <a href="index.html" class="nav-link" id="nav-menu" style="color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.1);">
+          🏠 Menu
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 40px; padding-bottom: 40px;">
+
+    <!-- ===== Summary Cards ===== -->
+    <div class="summary-bar" id="summary-bar">
+      <div class="summary-card" id="card-total-orders">
+        <div class="summary-card-icon">📦</div>
+        <div>
+          <div class="summary-card-value" id="summary-total-orders">0</div>
+          <div class="summary-card-label">Orders Today</div>
+        </div>
+      </div>
+      <div class="summary-card" id="card-pending">
+        <div class="summary-card-icon">⏳</div>
+        <div>
+          <div class="summary-card-value" id="summary-pending">0</div>
+          <div class="summary-card-label">Pending</div>
+        </div>
+      </div>
+      <div class="summary-card" id="card-revenue">
+        <div class="summary-card-icon">💰</div>
+        <div>
+          <div class="summary-card-value" id="summary-revenue">₹0</div>
+          <div class="summary-card-label">Revenue Today</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Controls: Filter & Search ===== -->
+    <div class="controls-bar" id="controls-bar">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-tab" data-filter="pending" id="filter-pending">Pending</button>
+        <button class="filter-tab" data-filter="completed" id="filter-completed">Completed</button>
+      </div>
+      <div class="search-box" id="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search by name or email..." autocomplete="off">
+      </div>
+    </div>
+
+    <!-- ===== Orders Table ===== -->
+    <div class="table-wrapper" id="table-wrapper">
+      <div class="table-scroll">
+        <table class="orders-table" id="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Items Ordered</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Timestamp</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body">
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <div class="empty-state-icon">⏳</div>
+                  <h3>Loading orders...</h3>
+                  <p>Connecting to backend</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== Supabase SDK ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ===== App Scripts ===== -->
+  <script src="js/config.js?v=3"></script>
+  <script src="js/admin.js?v=3"></script>
+
+</body>
+</html>

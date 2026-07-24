@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your order has been placed successfully! Check your email for the order receipt.">
+  <title>Order Placed — Crave Corner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">🍽️</span>
+        <span>Crave Corner</span>
+      </div>
+      <a href="index.html" class="nav-link" id="nav-home">
+        🏠 Back to Menu
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== Order Success Content ===== -->
+  <div class="order-success" id="order-success">
+    <div class="order-success-card">
+
+      <!-- Success Icon -->
+      <div class="success-icon" id="success-icon">✅</div>
+
+      <h1 class="success-title">Order Placed!</h1>
+      <p class="success-subtitle">Your order details have been sent to your email.</p>
+
+      <!-- Order Details -->
+      <div class="order-detail-card" id="order-details">
+        <div class="order-detail-row">
+          <span class="order-detail-label">Order ID</span>
+          <span class="order-detail-value" id="order-id">—</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="order-detail-label">Name</span>
+          <span class="order-detail-value" id="detail-name">—</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="order-detail-label">Email</span>
+          <span class="order-detail-value" id="detail-email">—</span>
+        </div>
+        <div class="order-detail-row" id="section-row" style="display: none;">
+          <span class="order-detail-label">Section</span>
+          <span class="order-detail-value" id="detail-section">—</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="order-detail-label">Date & Time</span>
+          <span class="order-detail-value" id="detail-date">—</span>
+        </div>
+      </div>
+
+      <!-- Items Ordered -->
+      <div class="order-items-list" id="order-items-section">
+        <h3>🧾 Items Ordered</h3>
+        <table class="order-items-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="text-align: center;">Qty</th>
+              <th style="text-align: right;">Price</th>
+              <th style="text-align: right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="order-items-body">
+            <!-- Populated by order-placed.js -->
+          </tbody>
+        </table>
+        <div class="order-grand-total">
+          <span>Grand Total</span>
+          <span id="order-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Collection Note -->
+      <div class="order-note" id="collection-note">
+        <span class="order-note-icon">📋</span>
+        <span>Please show the email receipt at the stall to collect your order.</span>
+      </div>
+
+      <!-- New Order Button -->
+      <a href="index.html" class="btn-new-order" id="btn-new-order">🍔 Place Another Order</a>
+
+    </div>
+  </div>
+
+  <!-- No Firebase needed — data comes from sessionStorage -->
+  <script src="js/order-placed.js"></script>
+
+</body>
+</html>
