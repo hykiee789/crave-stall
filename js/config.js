@@ -4,7 +4,7 @@
 
 const CONFIG = {
   // Supabase Credentials
-  SUPABASE_URL: "https://okfougswssghtembuyf.supabase.co",
+  SUPABASE_URL: "https://okfougswssghxtembuyf.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9rZm91Z3N3c3NnaHh0ZW1idXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ3MjYwNTAsImV4cCI6MjEwMDMwMjA1MH0.dyfOkR68x7CU6gPelaivYarC6vnfiHebpwSfEQZYHoM",
 
   // EmailJS Credentials (Automated Gmail Delivery — No Domain Needed)
