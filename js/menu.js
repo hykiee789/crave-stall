@@ -4,9 +4,9 @@
 
 // Default menu items
 const DEFAULT_MENU = [
-  { id: 'item-1', name: 'Brownie Bowl',    price: 70,  emoji: '🥣', available: true },
-  { id: 'item-2', name: 'Choco Cupcake',   price: 45,  emoji: '🧁', available: true },
-  { id: 'item-3', name: 'Cake Pops',       price: 35,  emoji: '🍭', available: true },
+  { id: 'item-1', name: 'Brownie Bowl',    price: 89,  emoji: '🥣', available: true },
+  { id: 'item-2', name: 'Choco Cupcake',   price: 49,  emoji: '🧁', available: true },
+  { id: 'item-3', name: 'Cake Pops',       price: 29,  emoji: '🍭', available: true },
   { id: 'item-4', name: 'Choco Lava',      price: 80,  emoji: '🌋', available: true },
 ];
 
