@@ -33,76 +33,156 @@
 
   <main class="container" style="padding-top: 40px; padding-bottom: 40px;">
 
-    <!-- ===== Summary Cards ===== -->
-    <div class="summary-bar" id="summary-bar">
-      <div class="summary-card" id="card-total-orders">
-        <div class="summary-card-icon">📦</div>
-        <div>
-          <div class="summary-card-value" id="summary-total-orders">0</div>
-          <div class="summary-card-label">Orders Today</div>
-        </div>
-      </div>
-      <div class="summary-card" id="card-pending">
-        <div class="summary-card-icon">⏳</div>
-        <div>
-          <div class="summary-card-value" id="summary-pending">0</div>
-          <div class="summary-card-label">Pending</div>
-        </div>
-      </div>
-      <div class="summary-card" id="card-revenue">
-        <div class="summary-card-icon">💰</div>
-        <div>
-          <div class="summary-card-value" id="summary-revenue">₹0</div>
-          <div class="summary-card-label">Revenue Today</div>
-        </div>
-      </div>
+    <!-- Navigation Tabs -->
+    <div class="admin-nav-tabs">
+      <button class="admin-nav-btn active" id="tab-orders-btn" onclick="switchAdminTab('orders')">
+        📦 Orders Dashboard
+      </button>
+      <button class="admin-nav-btn" id="tab-menu-btn" onclick="switchAdminTab('menu')">
+        🍔 Manage Stall Menu
+      </button>
     </div>
 
-    <!-- ===== Controls: Filter & Search ===== -->
-    <div class="controls-bar" id="controls-bar">
-      <div class="filter-tabs" id="filter-tabs">
-        <button class="filter-tab active" data-filter="all" id="filter-all">All</button>
-        <button class="filter-tab" data-filter="pending" id="filter-pending">Pending</button>
-        <button class="filter-tab" data-filter="completed" id="filter-completed">Completed</button>
+    <!-- ===== SECTION 1: ORDERS DASHBOARD ===== -->
+    <section id="admin-orders-section">
+      <!-- Summary Cards -->
+      <div class="summary-bar" id="summary-bar">
+        <div class="summary-card" id="card-total-orders">
+          <div class="summary-card-icon">📦</div>
+          <div>
+            <div class="summary-card-value" id="summary-total-orders">0</div>
+            <div class="summary-card-label">Orders Today</div>
+          </div>
+        </div>
+        <div class="summary-card" id="card-pending">
+          <div class="summary-card-icon">⏳</div>
+          <div>
+            <div class="summary-card-value" id="summary-pending">0</div>
+            <div class="summary-card-label">Pending</div>
+          </div>
+        </div>
+        <div class="summary-card" id="card-revenue">
+          <div class="summary-card-icon">💰</div>
+          <div>
+            <div class="summary-card-value" id="summary-revenue">₹0</div>
+            <div class="summary-card-label">Revenue Today</div>
+          </div>
+        </div>
       </div>
-      <div class="search-box" id="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Search by name or email..." autocomplete="off">
-      </div>
-    </div>
 
-    <!-- ===== Orders Table ===== -->
-    <div class="table-wrapper" id="table-wrapper">
-      <div class="table-scroll">
-        <table class="orders-table" id="orders-table">
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Items Ordered</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Timestamp</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="orders-table-body">
-            <tr>
-              <td colspan="8">
-                <div class="empty-state">
-                  <div class="empty-state-icon">⏳</div>
-                  <h3>Loading orders...</h3>
-                  <p>Connecting to backend</p>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Controls: Filter & Search -->
+      <div class="controls-bar" id="controls-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-filter="all" id="filter-all">All</button>
+          <button class="filter-tab" data-filter="pending" id="filter-pending">Pending</button>
+          <button class="filter-tab" data-filter="completed" id="filter-completed">Completed</button>
+        </div>
+        <div class="search-box" id="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search by name or email..." autocomplete="off">
+        </div>
       </div>
-    </div>
+
+      <!-- Orders Table -->
+      <div class="table-wrapper" id="table-wrapper">
+        <div class="table-scroll">
+          <table class="orders-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Items Ordered</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr>
+                <td colspan="8">
+                  <div class="empty-state">
+                    <div class="empty-state-icon">⏳</div>
+                    <h3>Loading orders...</h3>
+                    <p>Connecting to backend</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: MENU MANAGEMENT ===== -->
+    <section id="admin-menu-section" class="hidden">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 style="font-size: 1.5rem; font-weight: 800;">Stall Menu Management</h2>
+          <p style="color: var(--text-light); font-size: 0.9rem; font-weight: 600;">Manage available items, edit prices, toggle stock status, or add new items.</p>
+        </div>
+        <button class="btn-primary-action" onclick="openAddItemModal()">
+          ➕ Add New Menu Item
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Emoji</th>
+                <th>Item Name</th>
+                <th>Price (₹)</th>
+                <th>Stock Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="menu-table-body">
+              <!-- Menu items dynamically loaded -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
   </main>
+
+  <!-- ===== Add New Item Modal ===== -->
+  <div class="admin-modal-overlay" id="add-item-modal">
+    <div class="admin-modal-card">
+      <div class="modal-header">
+        <div class="modal-title">➕ Add New Menu Item</div>
+        <button class="modal-close-btn" onclick="closeAddItemModal()">✕</button>
+      </div>
+      <form id="add-item-form" onsubmit="handleAddItemSubmit(event)">
+        <div class="form-group">
+          <label for="new-item-name">Item Name</label>
+          <input type="text" id="new-item-name" class="form-control" placeholder="e.g., Chocolate Mousse" required>
+        </div>
+        <div class="form-group">
+          <label for="new-item-price">Price (₹)</label>
+          <input type="number" id="new-item-price" class="form-control" placeholder="e.g., 99" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="new-item-emoji">Emoji / Icon</label>
+          <input type="text" id="new-item-emoji" class="form-control" placeholder="e.g., 🧁" value="🧁" required>
+        </div>
+        <div class="form-group">
+          <label for="new-item-stock">Initial Stock Status</label>
+          <select id="new-item-stock" class="form-control">
+            <option value="true">🟢 In Stock</option>
+            <option value="false">🔴 Out of Stock</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end;">
+          <button type="button" class="btn-delete" style="padding: 10px 20px;" onclick="closeAddItemModal()">Cancel</button>
+          <button type="submit" class="btn-primary-action">Save Menu Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- ===== Supabase SDK ===== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

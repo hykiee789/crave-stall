@@ -943,3 +943,224 @@ input { font-family: var(--font); outline: none; border: none; }
   .filter-tabs { width: 100%; }
   .filter-tab { flex: 1; text-align: center; padding: 8px; }
 }
+
+/* ============================================================= */
+/* ===== MENU MANAGEMENT & OUT OF STOCK STYLES              ===== */
+/* ============================================================= */
+
+/* Out of Stock Card Overlay */
+.menu-card.out-of-stock {
+  opacity: 0.72;
+  filter: grayscale(0.2);
+  position: relative;
+}
+
+.out-of-stock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
+  z-index: 10;
+}
+
+.btn-add-cart.disabled {
+  background: #C4BBB3 !important;
+  color: #6E665F !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* Admin Nav Tabs */
+.admin-nav-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.admin-nav-btn {
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: var(--clay-card);
+  color: var(--text-light);
+  box-shadow: var(--clay-shadow-sm);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-nav-btn:hover {
+  transform: translateY(-2px);
+  color: var(--text);
+}
+
+.admin-nav-btn.active {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: var(--primary-clay-shadow);
+}
+
+/* Stock Toggle Buttons */
+.btn-stock-toggle {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-stock-toggle.in-stock {
+  background: var(--success-bg);
+  color: #00875A;
+  border: 1px solid rgba(0, 184, 148, 0.3);
+}
+
+.btn-stock-toggle.out-stock {
+  background: #FFE5E7;
+  color: #D63031;
+  border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.btn-stock-toggle:hover {
+  transform: scale(1.05);
+}
+
+.btn-edit-price {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(27, 154, 170, 0.12);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.btn-edit-price:hover {
+  background: var(--accent);
+  color: white;
+  transform: scale(1.05);
+}
+
+.btn-primary-action {
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  background: var(--primary-gradient);
+  color: white;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: var(--primary-clay-shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary-action:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Modal Overlay */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.admin-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.admin-modal-card {
+  background: var(--clay-card);
+  box-shadow: var(--clay-shadow-lg);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  transform: scale(0.9);
+  transition: transform 0.25s ease;
+}
+
+.admin-modal-overlay.open .admin-modal-card {
+  transform: scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close-btn {
+  background: var(--clay-bg);
+  box-shadow: var(--clay-shadow-sm);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--clay-bg);
+  box-shadow: var(--clay-inset);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-control:focus {
+  background: white;
+}
+
+.hidden { display: none !important; }

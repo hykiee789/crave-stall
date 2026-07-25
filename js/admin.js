@@ -338,3 +338,187 @@ function resetOrderCounter() {
     alert("✅ Order ID counter has been reset to 1!");
   }
 }
+
+// ============================================
+// Menu Management Module
+// ============================================
+
+const DEFAULT_ADMIN_MENU_ITEMS = [
+  { id: 'item-1', name: 'Brownie Bowl', price: 89, emoji: '🥣', available: true },
+  { id: 'item-combo-1', name: 'Special Combo (Brownie Bowl + Cake Pop + Cupcake)', price: 169, emoji: '🎁', available: true },
+  { id: 'item-combo-2', name: 'Double Delight (Brownie Bowl + Cake Pop)', price: 119, emoji: '✨', available: true },
+];
+
+function getStoredMenu() {
+  const stored = localStorage.getItem('custom_menu');
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch(e) {}
+  }
+  return DEFAULT_ADMIN_MENU_ITEMS;
+}
+
+function saveStoredMenu(items) {
+  localStorage.setItem('custom_menu', JSON.stringify(items));
+  window.dispatchEvent(new Event('storage'));
+}
+
+// ---- Switch Admin Tabs ----
+function switchAdminTab(tab) {
+  const ordersBtn = document.getElementById('tab-orders-btn');
+  const menuBtn = document.getElementById('tab-menu-btn');
+  const ordersSec = document.getElementById('admin-orders-section');
+  const menuSec = document.getElementById('admin-menu-section');
+
+  if (!ordersSec || !menuSec) return;
+
+  if (tab === 'orders') {
+    if (ordersBtn) ordersBtn.classList.add('active');
+    if (menuBtn) menuBtn.classList.remove('active');
+    ordersSec.classList.remove('hidden');
+    menuSec.classList.add('hidden');
+  } else {
+    if (menuBtn) menuBtn.classList.add('active');
+    if (ordersBtn) ordersBtn.classList.remove('active');
+    menuSec.classList.remove('hidden');
+    ordersSec.classList.add('hidden');
+    loadMenuManagement();
+  }
+}
+
+// ---- Render Menu Table in Admin ----
+function loadMenuManagement() {
+  const tbody = document.getElementById('menu-table-body');
+  if (!tbody) return;
+
+  const items = getStoredMenu();
+
+  if (items.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5">
+          <div class="empty-state">
+            <div class="empty-state-icon">🍽️</div>
+            <h3>No menu items found</h3>
+            <p>Click "Add New Menu Item" to create items.</p>
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = items.map(item => {
+    const isAvailable = item.available !== false;
+    const stockBtnClass = isAvailable ? 'in-stock' : 'out-stock';
+    const stockBtnLabel = isAvailable ? '🟢 In Stock' : '🔴 Out of Stock';
+
+    return `
+      <tr>
+        <td style="font-size: 1.6rem;">${item.emoji || '🍽️'}</td>
+        <td><strong>${escapeHtml(item.name)}</strong></td>
+        <td>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="color: var(--primary);">₹${item.price}</strong>
+            <button class="btn-edit-price" onclick="editItemPrice('${item.id}')" title="Edit Price">✏️ Edit Price</button>
+          </div>
+        </td>
+        <td>
+          <button class="btn-stock-toggle ${stockBtnClass}" onclick="toggleItemStock('${item.id}')">
+            ${stockBtnLabel}
+          </button>
+        </td>
+        <td>
+          <button class="btn-delete" onclick="deleteMenuItem('${item.id}')">
+            🗑️ Delete
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ---- Toggle Out of Stock ----
+function toggleItemStock(itemId) {
+  const items = getStoredMenu();
+  const target = items.find(i => i.id === itemId);
+  if (target) {
+    target.available = !target.available;
+    saveStoredMenu(items);
+    loadMenuManagement();
+  }
+}
+
+// ---- Edit Price ----
+function editItemPrice(itemId) {
+  const items = getStoredMenu();
+  const target = items.find(i => i.id === itemId);
+  if (!target) return;
+
+  const newPriceStr = prompt(`Enter new price (₹) for "${target.name}":`, target.price);
+  if (newPriceStr !== null) {
+    const newPrice = parseInt(newPriceStr.trim(), 10);
+    if (!isNaN(newPrice) && newPrice > 0) {
+      target.price = newPrice;
+      saveStoredMenu(items);
+      loadMenuManagement();
+    } else {
+      alert("Invalid price entered. Please enter a valid number greater than 0.");
+    }
+  }
+}
+
+// ---- Delete Menu Item ----
+function deleteMenuItem(itemId) {
+  const items = getStoredMenu();
+  const target = items.find(i => i.id === itemId);
+  if (!target) return;
+
+  if (confirm(`Are you sure you want to delete "${target.name}" from the menu?`)) {
+    const updated = items.filter(i => i.id !== itemId);
+    saveStoredMenu(updated);
+    loadMenuManagement();
+  }
+}
+
+// ---- Add Item Modal ----
+function openAddItemModal() {
+  const modal = document.getElementById('add-item-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeAddItemModal() {
+  const modal = document.getElementById('add-item-modal');
+  if (modal) modal.classList.remove('open');
+  const form = document.getElementById('add-item-form');
+  if (form) form.reset();
+}
+
+function handleAddItemSubmit(event) {
+  event.preventDefault();
+  const name = document.getElementById('new-item-name').value.trim();
+  const price = parseInt(document.getElementById('new-item-price').value.trim(), 10);
+  const emoji = document.getElementById('new-item-emoji').value.trim() || '🧁';
+  const available = document.getElementById('new-item-stock').value === 'true';
+
+  if (!name || isNaN(price) || price <= 0) {
+    alert("Please fill in a valid name and price.");
+    return;
+  }
+
+  const items = getStoredMenu();
+  const newItem = {
+    id: `item-custom-${Date.now()}`,
+    name: name,
+    price: price,
+    emoji: emoji,
+    available: available
+  };
+
+  items.push(newItem);
+  saveStoredMenu(items);
+  closeAddItemModal();
+  loadMenuManagement();
+}

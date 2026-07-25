@@ -15,8 +15,7 @@ let menuItems = [];
 
 // ---- Initialize ----
 async function initMenu() {
-  // Render default menu immediately for instant (0ms) load
-  menuItems = DEFAULT_MENU;
+  loadMenuFromStorage();
   renderMenu();
   updateCartBar();
 
@@ -25,8 +24,7 @@ async function initMenu() {
     try {
       const { data, error } = await db
         .from('menu')
-        .select('*')
-        .eq('available', true);
+        .select('*');
 
       if (!error && data && data.length > 0) {
         menuItems = data.map(item => ({
@@ -34,16 +32,38 @@ async function initMenu() {
           name: item.name,
           price: item.price,
           emoji: item.emoji || '🍽️',
-          available: item.available
+          available: item.available !== undefined ? item.available : true
         }));
+        localStorage.setItem('custom_menu', JSON.stringify(menuItems));
         renderMenu();
         updateCartBar();
       }
     } catch (err) {
-      console.warn('Supabase menu fetch failed, using default menu:', err);
+      console.warn('Supabase menu fetch failed, using stored menu:', err);
     }
   }
 }
+
+function loadMenuFromStorage() {
+  const storedMenu = localStorage.getItem('custom_menu');
+  if (storedMenu) {
+    try {
+      const parsed = JSON.parse(storedMenu);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        menuItems = parsed;
+        return;
+      }
+    } catch(e) {}
+  }
+  menuItems = DEFAULT_MENU;
+}
+
+// Listen for storage events (real-time sync when admin modifies menu)
+window.addEventListener('storage', () => {
+  loadMenuFromStorage();
+  renderMenu();
+  updateCartBar();
+});
 
 // ---- Render Menu Cards ----
 function renderMenu() {
@@ -53,26 +73,39 @@ function renderMenu() {
 
   menuItems.forEach(item => {
     const qty = cart[item.id]?.quantity || 0;
+    const isAvailable = item.available !== false;
     const card = document.createElement('div');
-    card.className = 'menu-card';
+    card.className = `menu-card ${isAvailable ? '' : 'out-of-stock'}`;
     card.id = `card-${item.id}`;
+
+    const outOfStockBadge = isAvailable ? '' : `<div class="out-of-stock-badge">Out of Stock</div>`;
+
+    const actionsHtml = isAvailable ? `
+      <div class="qty-stepper">
+        <button class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+        <span class="qty-value" id="qty-${item.id}">${qty}</span>
+        <button class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+      </div>
+      <button class="btn-add-cart ${qty > 0 ? 'added' : ''}" id="btn-add-${item.id}" onclick="addToCart('${item.id}')">
+        ${qty > 0 ? '✓ Added' : '+ Add'}
+      </button>
+    ` : `
+      <button class="btn-add-cart disabled" disabled style="width: 100%;">
+        Sold Out
+      </button>
+    `;
+
     card.innerHTML = `
+      ${outOfStockBadge}
       <div class="menu-card-header">
-        <div class="menu-card-emoji">${item.emoji}</div>
+        <div class="menu-card-emoji">${item.emoji || '🍽️'}</div>
         <div class="menu-card-info">
           <div class="menu-card-name">${item.name}</div>
           <div class="menu-card-price">₹${item.price}</div>
         </div>
       </div>
       <div class="menu-card-actions">
-        <div class="qty-stepper">
-          <button class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
-          <span class="qty-value" id="qty-${item.id}">${qty}</span>
-          <button class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
-        </div>
-        <button class="btn-add-cart ${qty > 0 ? 'added' : ''}" id="btn-add-${item.id}" onclick="addToCart('${item.id}')">
-          ${qty > 0 ? '✓ Added' : '+ Add'}
-        </button>
+        ${actionsHtml}
       </div>
     `;
     grid.appendChild(card);
