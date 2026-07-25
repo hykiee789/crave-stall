@@ -16,13 +16,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ---- Event Listeners ----
 function initAdminListeners() {
-  // Filter tabs
+  // Filter tabs (All | Pending | Completed | Manage Menu)
   document.querySelectorAll('.filter-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       currentFilter = tab.dataset.filter;
-      renderOrders();
+
+      const ordersTableWrapper = document.getElementById('table-wrapper');
+      const searchBox = document.getElementById('search-box');
+      const summaryBar = document.getElementById('summary-bar');
+      const menuSection = document.getElementById('admin-menu-section');
+
+      if (currentFilter === 'menu') {
+        if (ordersTableWrapper) ordersTableWrapper.classList.add('hidden');
+        if (searchBox) searchBox.classList.add('hidden');
+        if (summaryBar) summaryBar.classList.add('hidden');
+        if (menuSection) menuSection.classList.remove('hidden');
+        loadMenuManagement();
+      } else {
+        if (ordersTableWrapper) ordersTableWrapper.classList.remove('hidden');
+        if (searchBox) searchBox.classList.remove('hidden');
+        if (summaryBar) summaryBar.classList.remove('hidden');
+        if (menuSection) menuSection.classList.add('hidden');
+        renderOrders();
+      }
     });
   });
 
@@ -483,15 +501,29 @@ function deleteMenuItem(itemId) {
   }
 }
 
-// ---- Add Item Modal ----
+// ---- Add Item Modal & Emoji Picker ----
+function selectEmoji(emoji) {
+  const input = document.getElementById('new-item-emoji');
+  if (input) input.value = emoji;
+  document.querySelectorAll('.emoji-btn').forEach(btn => {
+    btn.classList.toggle('selected', btn.textContent.trim() === emoji);
+  });
+}
+
 function openAddItemModal() {
   const modal = document.getElementById('add-item-modal');
-  if (modal) modal.classList.add('open');
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.classList.add('open');
+  }
 }
 
 function closeAddItemModal() {
   const modal = document.getElementById('add-item-modal');
-  if (modal) modal.classList.remove('open');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.classList.add('hidden');
+  }
   const form = document.getElementById('add-item-form');
   if (form) form.reset();
 }
