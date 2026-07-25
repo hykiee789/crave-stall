@@ -124,7 +124,13 @@ async function placeOrder() {
   const items = getCartItems();
   const totalAmount = getCartTotal();
   const orderDate = new Date();
-  let orderId = `ORD-${Date.now().toString(36).toUpperCase()}`;
+
+  // Sequential Order ID starting at 1
+  let currentSeq = parseInt(localStorage.getItem('order_counter') || '0', 10);
+  if (isNaN(currentSeq) || currentSeq < 0) currentSeq = 0;
+  currentSeq += 1;
+  localStorage.setItem('order_counter', currentSeq.toString());
+  let orderId = `ORD-${currentSeq}`;
 
   showLoading();
   closeCartDrawer();

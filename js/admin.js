@@ -331,3 +331,10 @@ function escapeHtml(text) {
   div.textContent = text;
   return div.innerHTML;
 }
+
+function resetOrderCounter() {
+  if (confirm("Reset order ID counter to 1? The next order placed will start at Order ID: ORD-1.")) {
+    localStorage.setItem('order_counter', '0');
+    alert("✅ Order ID counter has been reset to 1!");
+  }
+}

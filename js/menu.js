@@ -4,10 +4,9 @@
 
 // Default menu items
 const DEFAULT_MENU = [
-  { id: 'item-1', name: 'Brownie Bowl',    price: 89,  emoji: '🥣', available: true },
-  { id: 'item-2', name: 'Choco Cupcake',   price: 49,  emoji: '🧁', available: true },
-  { id: 'item-3', name: 'Cake Pops',       price: 29,  emoji: '🍭', available: true },
-  { id: 'item-4', name: 'Choco Lava',      price: 80,  emoji: '🌋', available: true },
+  { id: 'item-1', name: 'Brownie Bowl', price: 89, emoji: '🥣', available: true },
+  { id: 'item-combo-1', name: 'Special Combo (Brownie Bowl + Cake Pop + Cupcake)', price: 169, emoji: '🎁', available: true },
+  { id: 'item-combo-2', name: 'Double Delight (Brownie Bowl + Cake Pop)', price: 119, emoji: '✨', available: true },
 ];
 
 // ---- State ----
@@ -16,6 +15,11 @@ let menuItems = [];
 
 // ---- Initialize ----
 async function initMenu() {
+  // Render default menu immediately for instant (0ms) load
+  menuItems = DEFAULT_MENU;
+  renderMenu();
+  updateCartBar();
+
   const db = getSupabaseClient();
   if (db) {
     try {
@@ -32,19 +36,13 @@ async function initMenu() {
           emoji: item.emoji || '🍽️',
           available: item.available
         }));
-      } else {
-        menuItems = DEFAULT_MENU;
+        renderMenu();
+        updateCartBar();
       }
     } catch (err) {
       console.warn('Supabase menu fetch failed, using default menu:', err);
-      menuItems = DEFAULT_MENU;
     }
-  } else {
-    menuItems = DEFAULT_MENU;
   }
-
-  renderMenu();
-  updateCartBar();
 }
 
 // ---- Render Menu Cards ----
