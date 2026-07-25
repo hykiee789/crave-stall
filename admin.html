@@ -33,42 +33,32 @@
 
   <main class="container" style="padding-top: 40px; padding-bottom: 40px;">
 
-    <!-- Navigation Tabs -->
-    <div class="admin-nav-tabs">
-      <button class="admin-nav-btn active" id="tab-orders-btn" onclick="switchAdminTab('orders')">
-        📦 Orders Dashboard
-      </button>
-      <button class="admin-nav-btn" id="tab-menu-btn" onclick="switchAdminTab('menu')">
-        🍔 Manage Stall Menu
-      </button>
-    </div>
-
     <!-- ===== SECTION 1: ORDERS DASHBOARD ===== -->
     <section id="admin-orders-section">
-      <!-- Summary Cards -->
-      <div class="summary-bar" id="summary-bar">
-        <div class="summary-card" id="card-total-orders">
-          <div class="summary-card-icon">📦</div>
-          <div>
-            <div class="summary-card-value" id="summary-total-orders">0</div>
-            <div class="summary-card-label">Orders Today</div>
-          </div>
-        </div>
-        <div class="summary-card" id="card-pending">
-          <div class="summary-card-icon">⏳</div>
-          <div>
-            <div class="summary-card-value" id="summary-pending">0</div>
-            <div class="summary-card-label">Pending</div>
-          </div>
-        </div>
-        <div class="summary-card" id="card-revenue">
-          <div class="summary-card-icon">💰</div>
-          <div>
-            <div class="summary-card-value" id="summary-revenue">₹0</div>
-            <div class="summary-card-label">Revenue Today</div>
-          </div>
+      <!-- ===== Summary Cards ===== -->
+    <div class="summary-bar" id="summary-bar">
+      <div class="summary-card" id="card-total-orders">
+        <div class="summary-card-icon">📦</div>
+        <div>
+          <div class="summary-card-value" id="summary-total-orders">0</div>
+          <div class="summary-card-label">Orders Today</div>
         </div>
       </div>
+      <div class="summary-card" id="card-pending">
+        <div class="summary-card-icon">⏳</div>
+        <div>
+          <div class="summary-card-value" id="summary-pending">0</div>
+          <div class="summary-card-label">Pending</div>
+        </div>
+      </div>
+      <div class="summary-card" id="card-revenue">
+        <div class="summary-card-icon">💰</div>
+        <div>
+          <div class="summary-card-value" id="summary-revenue">₹0</div>
+          <div class="summary-card-label">Revenue Today</div>
+        </div>
+      </div>
+    </div>
 
       <!-- Controls: Filter & Search -->
       <div class="controls-bar" id="controls-bar">
@@ -76,6 +66,7 @@
           <button class="filter-tab active" data-filter="all" id="filter-all">All</button>
           <button class="filter-tab" data-filter="pending" id="filter-pending">Pending</button>
           <button class="filter-tab" data-filter="completed" id="filter-completed">Completed</button>
+          <button class="filter-tab" data-filter="menu" id="filter-menu">Manage Menu</button>
         </div>
         <div class="search-box" id="search-box">
           <span class="search-icon">🔍</span>
@@ -150,7 +141,7 @@
   </main>
 
   <!-- ===== Add New Item Modal ===== -->
-  <div class="admin-modal-overlay" id="add-item-modal">
+  <div class="admin-modal-overlay hidden" id="add-item-modal">
     <div class="admin-modal-card">
       <div class="modal-header">
         <div class="modal-title">➕ Add New Menu Item</div>
@@ -167,6 +158,20 @@
         </div>
         <div class="form-group">
           <label for="new-item-emoji">Emoji / Icon</label>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;" id="emoji-picker-container">
+            <button type="button" class="emoji-btn selected" onclick="selectEmoji('🧁')">🧁</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🥣')">🥣</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🎁')">🎁</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('✨')">✨</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🍫')">🍫</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🍰')">🍰</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🌋')">🌋</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🍿')">🍿</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🍩')">🍩</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🥤')">🥤</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🍕')">🍕</button>
+            <button type="button" class="emoji-btn" onclick="selectEmoji('🍦')">🍦</button>
+          </div>
           <input type="text" id="new-item-emoji" class="form-control" placeholder="e.g., 🧁" value="🧁" required>
         </div>
         <div class="form-group">
